@@ -365,10 +365,12 @@ class RTDETRTransformer(nn.Module):
         
         # ------------ added feature bank
         self.FB_dim = 64
-        self.feature_bank = nn.Parameter(torch.zeros(num_classes, hidden_dim), requires_grad=False)
-        # self.feature_bank = nn.Parameter(torch.zeros(num_classes, self.FB_dim), requires_grad=False)
-        # self.flag_feature_banl = nn.Parameter(torch.tensor[0])
-        self.num_fb = nn.Parameter(torch.tensor(0), requires_grad=False)
+        # self.feature_bank = nn.Parameter(torch.zeros(num_classes, hidden_dim), requires_grad=False)
+        # # self.feature_bank = nn.Parameter(torch.zeros(num_classes, self.FB_dim), requires_grad=False)
+        # # self.flag_feature_banl = nn.Parameter(torch.tensor[0])
+        # self.num_fb = nn.Parameter(torch.tensor(0), requires_grad=False)
+        self.feature_bank = torch.zeros(num_classes, hidden_dim)
+        self.num_fb = 0
         self.linearFB = nn.Linear(self.hidden_dim, self.FB_dim)
 
         # init encoder output anchors and valid_mask
@@ -569,7 +571,7 @@ class RTDETRTransformer(nn.Module):
                 for q in range(num_queries):
                     confidence = confidences[b, q]
                     class_id = torch.argmax(confidence).item()
-                    if confidence[class_id] < 0.6 and self.num_fb.item() == self.num_classes:
+                    if confidence[class_id] < 0.6 and self.num_fb == self.num_classes:
                         memberships = torch.stack([
                             self.calculate_correlation(features[b, q], feature_bank_led[class_i])
                             for class_i in range(self.num_classes)
