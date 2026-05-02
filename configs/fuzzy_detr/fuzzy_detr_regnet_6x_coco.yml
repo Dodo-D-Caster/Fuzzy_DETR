@@ -1,0 +1,9 @@
+__include__: [
+  '../dataset/coco_detection.yml',
+  '../runtime.yml',
+  './include/dataloader_regnet.yml',
+  './include/optimizer_regnet.yml',
+  './include/fuzzy_detr_regnet.yml',
+]
+
+output_dir: ./output/fuzzy_detr_regnet_6x_coco
