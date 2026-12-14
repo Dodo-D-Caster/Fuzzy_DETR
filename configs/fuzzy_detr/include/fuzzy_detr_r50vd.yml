@@ -63,7 +63,7 @@ FuzzyDETRTransformer:
   hidden_dim: 256
   num_levels: 3
   num_queries: 300
-  scale_aware_query_select_weight: 0.05
+  scale_aware_query_select_weight: 0.1
 
   num_decoder_layers: 6
   num_denoising: 100
